@@ -1,0 +1,15 @@
+{
+  "name": "@quantovainc/pq-ethereum",
+  "version": "0.1.0",
+  "description": "Reference tooling for the post quantum account, signing and encryption standards on Ethereum",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "src/index.mjs",
+  "scripts": {
+    "test": "node test/suite.test.mjs"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "0.5.2",
+    "@noble/hashes": "2.0.1"
+  }
+}
