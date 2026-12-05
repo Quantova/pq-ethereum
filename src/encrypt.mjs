@@ -1,11 +1,8 @@
-// The ERC-8803 encryption envelope. A sender encapsulates a shared secret to the
-// account ML-KEM public key, then seals the data under that secret with
-// AES-256-GCM. The payload is scheme ++ encapsulation ++ nonce ++ ciphertext ++
-// tag. Only the account holder, who holds the ML-KEM secret key, can open it.
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 import { encryptionScheme } from './schemes.mjs';
 import { decodeCredential } from './credential.mjs';
 
+// ML-KEM encapsulation keys AES-256-GCM. Payload is scheme ++ encapsulation ++ nonce ++ ciphertext ++ tag.
 const concat = (...parts) => { let n = 0; for (const p of parts) n += p.length; const o = new Uint8Array(n); let i = 0; for (const p of parts) { o.set(p, i); i += p.length; } return o; };
 
 export const encryptToCredential = (credential, data) => {

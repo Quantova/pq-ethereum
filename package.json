@@ -1,10 +1,35 @@
 {
   "name": "@quantovainc/pq-ethereum",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reference tooling for the post quantum account, signing and encryption standards on Ethereum",
   "type": "module",
   "license": "Apache-2.0",
+  "author": "Quantova Inc",
+  "homepage": "https://github.com/Quantova/pq-ethereum#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Quantova/pq-ethereum.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Quantova/pq-ethereum/issues"
+  },
+  "keywords": [
+    "post-quantum",
+    "ethereum",
+    "ml-dsa",
+    "slh-dsa",
+    "ml-kem",
+    "erc-4337",
+    "account-abstraction",
+    "pqc"
+  ],
   "main": "src/index.mjs",
+  "files": [
+    "src",
+    "contracts",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node test/suite.test.mjs"
   },

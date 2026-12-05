@@ -1,9 +1,6 @@
-// The self describing encodings. A credential is scheme ++ publicKey. A
-// signature carried in a user operation or a typed data check is scheme ++
-// signature. Both carry one scheme byte in front, so a reader dispatches on a
-// named scheme rather than on a length.
 import { signatureScheme, encryptionScheme, isSignatureScheme } from './schemes.mjs';
 
+// Credential is scheme ++ publicKey, signature is scheme ++ signature. The leading byte names the scheme.
 const concat = (a, b) => { const o = new Uint8Array(a.length + b.length); o.set(a, 0); o.set(b, a.length); return o; };
 
 export const encodeCredential = (schemeByte, publicKey) => {

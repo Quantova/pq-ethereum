@@ -1,9 +1,3 @@
-// The scheme registry shared by the post quantum account, typed data, encryption
-// and capability standards. A scheme is named by a single byte. A signature
-// scheme maps to a verification precompile and fixed key and signature sizes. An
-// encryption scheme maps to an ML-KEM parameter set and fixed key and
-// encapsulation sizes. Every scheme here is a NIST standardised post quantum
-// algorithm.
 import { ml_dsa44, ml_dsa65, ml_dsa87 } from '@noble/post-quantum/ml-dsa.js';
 import {
   slh_dsa_sha2_128s,
@@ -12,9 +6,10 @@ import {
 } from '@noble/post-quantum/slh-dsa.js';
 import { ml_kem512, ml_kem768, ml_kem1024 } from '@noble/post-quantum/ml-kem.js';
 
-// The reserved byte for any classical scheme a contract still uses.
+// 0x00 is reserved for a classical scheme.
 export const CLASSICAL = 0x00;
 
+// FIPS 204 ML-DSA and FIPS 205 SLH-DSA. One byte per scheme, sizes fixed by the parameter set.
 export const SIGNATURE_SCHEMES = {
   0x01: { name: 'ML-DSA-44', impl: ml_dsa44, publicKey: 1312, signature: 2420 },
   0x02: { name: 'ML-DSA-65', impl: ml_dsa65, publicKey: 1952, signature: 3309 },
@@ -24,6 +19,7 @@ export const SIGNATURE_SCHEMES = {
   0x13: { name: 'SLH-DSA-SHA2-256s', impl: slh_dsa_sha2_256s, publicKey: 64, signature: 29792 },
 };
 
+// FIPS 203 ML-KEM. Shared secret is 32 bytes for every parameter set.
 export const ENCRYPTION_SCHEMES = {
   0x21: { name: 'ML-KEM-512', impl: ml_kem512, publicKey: 800, encapsulation: 768 },
   0x22: { name: 'ML-KEM-768', impl: ml_kem768, publicKey: 1184, encapsulation: 1088 },

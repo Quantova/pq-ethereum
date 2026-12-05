@@ -1,10 +1,7 @@
-// Signing and verifying over a 32 byte digest, which is the user operation hash
-// of ERC-8801 or the EIP-712 hash of ERC-8802. The pure variant with an empty
-// context string is used, so the digest is signed as the message, which is what
-// the precompile verifies as pubkey ++ signature ++ digest.
 import { signatureScheme } from './schemes.mjs';
 import { encodeSignature, decodeSignature } from './credential.mjs';
 
+// Sign the 32 byte digest directly, pure variant with empty context, so the precompile checks pubkey ++ sig ++ digest.
 export const sign = (schemeByte, digest, secretKey) => {
   if (digest.length !== 32) throw new Error('digest must be 32 bytes');
   const raw = signatureScheme(schemeByte).impl.sign(digest, secretKey);

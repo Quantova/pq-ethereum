@@ -1,5 +1,3 @@
-// Key generation for a scheme byte. Returns the raw public and secret keys of
-// the underlying scheme, at the fixed sizes the registry records.
 import { signatureScheme, encryptionScheme, isSignatureScheme } from './schemes.mjs';
 
 export const generateKey = (schemeByte, seed) => {
